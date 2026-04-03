@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="M10AssignmentBushstone.Views.ContactListPage"
+             xmlns:vm="clr-namespace:M10AssignmentBushstone.Models.ViewModels"
+             xmlns:models="clr-namespace:M10AssignmentBushstone.Models"
+             x:DataType="vm:ContactListViewModel"
+             Title="ContactListPage"
+             NavigationPage.HasNavigationBar="False">
+    <Grid RowDefinitions="10*, 1*">
+        
+        <ListView x:Name="Lv"  ItemsSource="{Binding Allcontacts}" ItemTapped="Lv_ItemTapped" Grid.Row="0">
+            <ListView.Header>
+                <VerticalStackLayout BackgroundColor="DarkSeaGreen" Padding="10">
+                    <Label Text="Contacts" HorizontalOptions="Center" TextColor="AntiqueWhite" FontAttributes="Bold" FontSize="Title"/>
+                </VerticalStackLayout>
+            </ListView.Header>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="{x:Type models:Contact}">
+                    <TextCell Text="{Binding ContactName}" Detail="{Binding ContactEmail}"/>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <Button Grid.Row="1" Text="Add Another" Clicked="Button_Clicked" BackgroundColor="DarkSeaGreen" TextColor="AntiqueWhite" Margin="10"/>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="M10AssignmentBushstone.Views.ContactDetailPage"
+             xmlns:vm="clr-namespace:M10AssignmentBushstone.Models.ViewModels"
+             x:DataType="vm:ContactDetailViewModel"
+             Title="ContactDetailPage"
+             NavigationPage.HasNavigationBar="False">
+    <VerticalStackLayout Spacing="20" Padding="10">
+        <TableView Intent="Data" x:Name="contactView">
+            <TableRoot>
+                <TableSection Title="Details">
+                    <EntryCell Label="Contact Name" Text="{Binding Contact.ContactName}" IsEnabled="False"/>
+                    <EntryCell Label="Contact Email" Text="{Binding Contact.ContactEmail}" IsEnabled="False"/>
+                    <EntryCell Label="Contact Phone" Text="{Binding Contact.ContactPhone}" IsEnabled="False"/>
+                    <EntryCell Label="Description" Text="{Binding Contact.Description}" IsEnabled="False"/>
+                </TableSection>
+            </TableRoot>
+        </TableView>
+        <Button Text="Edit Contact" x:Name="editBtn" Clicked="editBtn_Clicked" BackgroundColor="DarkSeaGreen" TextColor="AntiqueWhite"/>
+        <Button Text="Save Contact" x:Name="saveBtn" Clicked="saveBtn_Clicked" BackgroundColor="DarkSeaGreen" TextColor="AntiqueWhite"/>
+        <Button Text="Back to Contacts" Clicked="Button_Clicked" BackgroundColor="DarkSeaGreen" TextColor="AntiqueWhite"/>
+    </VerticalStackLayout>
+</ContentPage>

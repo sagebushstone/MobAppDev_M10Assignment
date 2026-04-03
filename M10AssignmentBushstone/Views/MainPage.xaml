@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="M10AssignmentBushstone.Views.MainPage"
+             xmlns:vm="clr-namespace:M10AssignmentBushstone.Models.ViewModels"
+             x:DataType="vm:ContactListViewModel"
+             Title="Add Contact">
+    <VerticalStackLayout Padding="10" Spacing="10">
+        <Entry x:Name="contactName" Placeholder="Name" Text="{Binding Onecontact.ContactName}"/>
+        <Entry x:Name="contactEmail" Placeholder="Email" Text="{Binding Onecontact.ContactEmail}"/>
+        <Entry x:Name="contactPhone" Placeholder="Phone" Text="{Binding Onecontact.ContactPhone}"/>
+        <Entry x:Name="description" Placeholder="Description" Text="{Binding Onecontact.Description}"/>
+        <Button x:Name="saveButton" Text="Save Contact" Command="{Binding SaveCommand}" Clicked="saveButton_Clicked" BackgroundColor="DarkSeaGreen" TextColor="AntiqueWhite"/>
+    </VerticalStackLayout>
+</ContentPage>
